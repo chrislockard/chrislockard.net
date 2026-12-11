@@ -52,3 +52,62 @@
 .callout-content > :last-child {
     margin-bottom: 0;
 }
+
+/* Collapsible variant (collapsed="true"). The padding moves from the box to
+ * the summary and body so the whole closed box is clickable. */
+.callout-collapsible {
+    display: block;
+    padding: 0;
+}
+
+/* display: flex also drops the native disclosure triangle. */
+.callout-collapsible > summary {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+}
+
+.callout-collapsible > summary::-webkit-details-marker {
+    display: none;
+}
+
+.callout-collapsible > summary:focus-visible {
+    outline: 2px solid var(--cal);
+    outline-offset: 2px;
+}
+
+/* Fixed width so the body can line up under the title. */
+.callout-collapsible .callout-emoji {
+    width: 1.75rem;
+}
+
+.callout-collapsible > summary > strong {
+    color: var(--cal);
+}
+
+/* Chevron: points down when closed, up when open. */
+.callout-collapsible > summary::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-start: auto;
+    border-right: 2px solid var(--cal);
+    border-bottom: 2px solid var(--cal);
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 150ms ease;
+}
+
+.callout-collapsible[open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+}
+
+.callout-collapsible > .callout-content {
+    padding: 0 1.25rem 1rem;
+}
+
+.callout-collapsible > summary:has(.callout-emoji) + .callout-content {
+    padding-inline-start: 3.75rem;
+}

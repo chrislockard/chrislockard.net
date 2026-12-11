@@ -133,7 +133,7 @@ git submodule update --remote --merge
   `assets/css/extended/images.css`; `align=center` relies on PaperMod's own
   global `.md-content figure.align-center` rule, not project CSS.
 
-- `callout.html` — styled callout box. Params: `emoji`, `title` (both optional), inner content. There is one kind; its color is inherited from the post's accent (`--pt-accent`), so callouts match the post theme automatically.
+- `callout.html` — styled callout box. Params: `emoji`, `title` (both optional), inner content. There is one kind; its color is inherited from the post's accent (`--pt-accent`), so callouts match the post theme automatically. `collapsed="true"` renders it closed, with a click-to-expand title (`title` falls back to "Details").
 - `paragame.html` — embeds the p5.js Paratrooper game.
 - `badge-table.html` — renders the badge collection on the About page (no params).
 

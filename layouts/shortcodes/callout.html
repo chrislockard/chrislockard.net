@@ -1,6 +1,23 @@
 {{- /* One kind of callout. Colour is inherited from the post's accent via */ -}}
-{{- /* --pt-accent; see assets/css/extended/callout.css. Both params are */ -}}
+{{- /* --pt-accent; see assets/css/extended/callout.css. All params are */ -}}
 {{- /* optional: {{< callout emoji="🤔" title="Heading" >}} ... {{< /callout >}} */ -}}
+{{- /* collapsed="true" renders a <details> that starts closed. */ -}}
+{{- /* The content wrapper is a <div>, not a <p>: .Inner is markdownified and */ -}}
+{{- /* multi-paragraph content would otherwise nest <p> inside <p>, which */ -}}
+{{- /* browsers fix by force-closing the wrapper and letting the text escape. */ -}}
+{{- if eq (printf "%v" (.Get "collapsed")) "true" }}
+<details class="callout callout-collapsible">
+  <summary>
+    {{- with .Get "emoji" }}
+    <span class="callout-emoji" aria-hidden="true">{{ . }}</span>
+    {{- end }}
+    <strong>{{ .Get "title" | default "Details" }}</strong>
+  </summary>
+  <div class="callout-content">
+    {{ .Inner | markdownify }}
+  </div>
+</details>
+{{- else }}
 <div class="callout">
   {{- with .Get "emoji" }}
   <span class="callout-emoji" aria-hidden="true">{{ . }}</span>
@@ -9,9 +26,7 @@
     {{- with .Get "title" }}
     <strong>{{ . }}</strong>
     {{- end }}
-    {{- /* A <div>, not a <p>: .Inner is markdownified and multi-paragraph */ -}}
-    {{- /* content would otherwise nest <p> inside <p>, which browsers fix */ -}}
-    {{- /* by force-closing the wrapper and letting the text escape the box. */ -}}
     {{ .Inner | markdownify }}
   </div>
 </div>
+{{- end }}

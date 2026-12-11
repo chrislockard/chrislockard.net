@@ -50,6 +50,18 @@ resolve to on a printed page.
         text-decoration: underline;
     }
 
+    /* A closed callout would otherwise print as a title with no body. The
+       height and opacity resets undo the theme's collapse animation. */
+    .callout-collapsible::details-content {
+        content-visibility: visible;
+        height: auto;
+        opacity: 1;
+    }
+
+    .callout-collapsible > summary::after {
+        display: none;
+    }
+
     /* Keep a caption from being orphaned on the next page from its image. */
     figure {
         break-inside: avoid;
