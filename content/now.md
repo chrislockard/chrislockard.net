@@ -16,16 +16,12 @@ Inspired by [AboutIdeasNow](https://aboutideasnow.com/), and
 now:
 
 * Daily: Listening to the [Bible In a
-  Year](https://media.ascensionpress.com/category/ascension-podcasts/bibleinayear/)
-* New in 2026: Also listening to [Catechism In A
+  Year](https://media.ascensionpress.com/category/ascension-podcasts/bibleinayear/) and [Catechism In A
   Year](https://ascensionpress.com/pages/catechisminayear)
 * Weekly: Continuing to observe and orient myself in the AI space, and share my
-  findings. 
+  findings. Focus currently on offloading work to Pi/local models and [sandboxing agents]({{% relref "post/2026-12-11-sandboxing-agents.md" %}})
 * Weekly: Writing more!
-* Social media fasting continues - I've spent < 1hr/week on social media since
-  April and I feel great about that.
-* Web browser privacy research
-* Blog customization
+* Using and exploring [Ladybird](https://ladybird.org/)
 * Learning more about, and contributing to the [IndieWeb](https://indieweb.org/)
 * Hanging out in IRC! Libera.chat and ergo.chat
 
@@ -36,4 +32,4 @@ now:
 
 ## Last Updated
 
-2026-08-21
+2026-12-16
